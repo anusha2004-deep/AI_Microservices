@@ -280,13 +280,18 @@ logs
 .local/
 
 # AI/ML specific
-models/
+# Exclude ML model files but not source code models
 *.pkl
 *.model
 *.h5
 *.joblib
+# Exclude training data
 data/
 datasets/
+# Exclude large ML model directories
+ml_models/
+trained_models/
+model_weights/
 
 # Application specific
 backend/uploads/
