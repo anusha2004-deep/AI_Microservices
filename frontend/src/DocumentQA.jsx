@@ -71,7 +71,7 @@ const DocumentQA = () => {
       const response = await qaAPI.askQuestion({
         question: question.trim(),
         document_ids: uploadedDocId ? [uploadedDocId] : [],
-        provider: 'ollama'
+        provider: 'gemini'
       });
 
       setAnswer(response.data.answer);

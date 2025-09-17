@@ -15,6 +15,9 @@ class Settings:
     # OpenAI Configuration
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
     
+    # Google Gemini Configuration
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+    
     # Application Settings
     APP_HOST = os.getenv("APP_HOST", "0.0.0.0")
     APP_PORT = int(os.getenv("APP_PORT", 8000))

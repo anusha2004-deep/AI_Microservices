@@ -6,11 +6,12 @@ class LLMProvider(str, Enum):
     OLLAMA = "ollama"
     OPENROUTER = "openrouter"
     OPENAI = "openai"
+    GEMINI = "gemini"
 
 class SummarizationRequest(BaseModel):
     text: str = Field(..., description="Text to summarize", min_length=10)
     max_length: Optional[int] = Field(150, description="Maximum length of summary")
-    provider: Optional[LLMProvider] = Field(LLMProvider.OLLAMA, description="LLM provider to use")
+    provider: Optional[LLMProvider] = Field(LLMProvider.OPENROUTER, description="LLM provider to use")
 
 class SummarizationResponse(BaseModel):
     summary: str
@@ -22,7 +23,7 @@ class QARequest(BaseModel):
     question: str = Field(..., description="Question to ask", min_length=3)
     context: Optional[str] = Field(None, description="Optional context for the question")
     document_ids: Optional[List[str]] = Field(None, description="Document IDs to search in")
-    provider: Optional[LLMProvider] = Field(LLMProvider.OLLAMA, description="LLM provider to use")
+    provider: Optional[LLMProvider] = Field(LLMProvider.OPENROUTER, description="LLM provider to use")
 
 class QAResponse(BaseModel):
     question: str
@@ -41,7 +42,7 @@ class LearningPathRequest(BaseModel):
     background: Optional[str] = Field(None, description="User's background and experience")
     preferred_learning_style: Optional[str] = Field(None, description="visual, auditory, kinesthetic, reading")
     duration_weeks: Optional[int] = Field(12, description="Desired duration in weeks")
-    provider: Optional[LLMProvider] = Field(LLMProvider.OLLAMA, description="LLM provider to use")
+    provider: Optional[LLMProvider] = Field(LLMProvider.OPENROUTER, description="LLM provider to use")
 
 class LearningStep(BaseModel):
     week: int

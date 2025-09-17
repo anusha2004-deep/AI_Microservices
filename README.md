@@ -10,27 +10,29 @@ A comprehensive AI microservices platform built with FastAPI, LangChain, and Rea
 - **Learning Path Generation**: Create personalized learning paths based on goals, background, and preferences
 
 ### Technical Capabilities
-- **Multiple LLM Providers**: Support for Ollama (local), OpenRouter, and OpenAI
+- **Multiple LLM Providers**: Support for Ollama (local), OpenRouter, OpenAI, and Google Gemini
 - **Document Processing**: Advanced text extraction and vector embedding for document analysis
 - **RESTful APIs**: Well-documented FastAPI endpoints with automatic OpenAPI documentation
 - **Modern Frontend**: React-based dashboard with intuitive user interface
 - **Batch Processing**: Handle multiple requests efficiently
 - **File Management**: Secure document upload, processing, and management
+- **Containerization**: Docker support for easy deployment
+- **Cloud Deployment**: Ready for AWS ECR deployment
 
 ## 🏗️ Architecture
 
 ```
 ├── backend/                 # FastAPI backend
 │   ├── api/                # API route handlers
-│   ├── services/           # Business logic services
-│   ├── models/             # Pydantic models and schemas
-│   ├── uploads/            # Document storage
-│   └── main.py             # Application entry point
-├── frontend/               # React frontend
+│   ├── services/            # Business logic services
+│   ├── models/              # Pydantic models and schemas
+│   ├── uploads/             # Document storage
+│   └── main.py              # Application entry point
+├── frontend/                # React frontend
 │   ├── src/
-│   │   ├── components/     # Reusable UI components
-│   │   ├── pages/          # Main application pages
-│   │   └── services/       # API client services
+│   │   ├── components/      # Reusable UI components
+│   │   ├── pages/           # Main application pages
+│   │   └── services/        # API client services
 └── AI_Microservices_API.postman_collection.json
 ```
 
@@ -86,6 +88,9 @@ A comprehensive AI microservices platform built with FastAPI, LangChain, and Rea
    # OpenAI Configuration (Optional)
    OPENAI_API_KEY=your_openai_api_key_here
    
+   # Google Gemini Configuration (Optional)
+   GEMINI_API_KEY=your_gemini_api_key_here
+   
    # Application Settings
    APP_HOST=0.0.0.0
    APP_PORT=8000
@@ -110,7 +115,7 @@ A comprehensive AI microservices platform built with FastAPI, LangChain, and Rea
    echo "VITE_API_BASE_URL=http://localhost:8000" > .env
    ```
 
-### Ollama Setup (Recommended)
+### Ollama Setup (Recommended for local use)
 
 1. **Install Ollama**
    - Visit [https://ollama.ai/](https://ollama.ai/) and download for your OS
@@ -129,6 +134,20 @@ A comprehensive AI microservices platform built with FastAPI, LangChain, and Rea
    ollama pull llama2
    ```
 
+### Google Gemini Setup (Recommended for cloud-based use)
+
+1. **Get a Gemini API Key**
+   - Visit [Google AI Studio](https://aistudio.google.com/)
+   - Sign in with your Google account
+   - Navigate to "API keys" in the sidebar
+   - Click "Create API key"
+   - Copy the generated API key
+
+2. **Add your API key to the `.env` file**
+   ```env
+   GEMINI_API_KEY=your_actual_gemini_api_key_here
+   ```
+
 ## 🚀 Running the Application
 
 ### Start Backend Server
@@ -144,6 +163,34 @@ cd frontend
 npm run dev
 ```
 The frontend will be available at `http://localhost:3000`
+
+### Running with Docker
+```bash
+docker-compose up
+```
+The application will be available at `http://localhost:3000`
+
+### Deploying to AWS ECR
+
+The application can be deployed to AWS ECR using the provided scripts:
+
+1. **For Windows:**
+   ```bash
+   .\push-to-ecr-ml-project.bat
+   ```
+
+2. **For Linux/Mac:**
+   ```bash
+   chmod +x push-to-ecr-ml-project.sh
+   ./push-to-ecr-ml-project.sh
+   ```
+
+3. **Using Python script:**
+   ```bash
+   python deploy-to-ecr.py
+   ```
+
+The Docker image will be pushed to: `173587201435.dkr.ecr.ap-south-1.amazonaws.com/ai/ml-project:latest`
 
 ## 📚 API Documentation
 
@@ -184,7 +231,7 @@ curl -X POST "http://localhost:8000/api/v1/summarize" \
      -d '{
        "text": "Your long text here...",
        "max_length": 150,
-       "provider": "ollama"
+       "provider": "gemini"
      }'
 ```
 
@@ -200,7 +247,7 @@ curl -X POST "http://localhost:8000/api/v1/qa" \
      -d '{
        "question": "What is the main topic?",
        "document_ids": ["doc-id-here"],
-       "provider": "ollama"
+       "provider": "gemini"
      }'
 ```
 
@@ -223,7 +270,12 @@ curl -X POST "http://localhost:8000/api/v1/qa" \
 
 ### LLM Providers
 
-#### Ollama (Local, Recommended)
+#### Google Gemini (Recommended for reliability)
+- **Pros**: No local installation required, consistent performance, access to latest AI models
+- **Cons**: Requires API key, costs money (generous free tier available)
+- **Setup**: Get API key from Google AI Studio
+
+#### Ollama (Local, Privacy-focused)
 - **Pros**: Free, private, fast, works offline
 - **Cons**: Requires local installation
 - **Setup**: Install Ollama and pull models
@@ -282,6 +334,11 @@ curl -X POST "http://localhost:8000/api/v1/qa" \
 - Ensure Ollama is running: `ollama serve`
 - Check if model is available: `ollama list`
 - Verify Ollama URL in `.env`
+
+#### Gemini API Issues
+- Verify API key is correct and active
+- Check that you haven't exceeded usage quota
+- Ensure stable internet connection
 
 #### Frontend Issues
 - Check Node.js version (16+ required)

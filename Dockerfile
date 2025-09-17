@@ -66,17 +66,18 @@ COPY nginx.conf /etc/nginx/nginx.conf
 COPY docker-start.sh /start.sh
 RUN chmod +x /start.sh
 
-# Expose port 80 (nginx) and 8000 (backend)
-EXPOSE 80 8000
+# Expose port 80 (nginx)
+EXPOSE 80
 
-# Health check
+# Health check for the combined service
 HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
     CMD curl -f http://localhost:80/health || exit 1
 
 # Set environment variables
 ENV PYTHONPATH=/app
-ENV APP_HOST=0.0.0.0
+ENV APP_HOST=127.0.0.1
 ENV APP_PORT=8000
+ENV DEBUG=False
 
 # Start services
 CMD ["/start.sh"]

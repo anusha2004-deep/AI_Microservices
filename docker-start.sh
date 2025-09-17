@@ -1,38 +1,29 @@
 #!/bin/bash
 
-# Start script for Docker container
-echo "🚀 Starting AI Microservices on port 80..."
+# Start script for AI Microservices Docker container
+echo "🚀 Starting AI Microservices..."
 
-# Start nginx in the background
-echo "📄 Starting Nginx..."
-nginx &
+# Start nginx in background
+echo "📡 Starting Nginx..."
+nginx -g "daemon off;" &
 NGINX_PID=$!
 
-# Wait a moment for nginx to start
-sleep 2
-
 # Start the Python backend
-echo "🐍 Starting Python backend on port 8000..."
+echo "🐍 Starting Python backend..."
 cd /app
 python main.py &
 BACKEND_PID=$!
 
 # Function to handle shutdown
-shutdown() {
+cleanup() {
     echo "🛑 Shutting down services..."
     kill $NGINX_PID 2>/dev/null
     kill $BACKEND_PID 2>/dev/null
     exit 0
 }
 
-# Trap shutdown signals
-trap shutdown SIGTERM SIGINT
+# Trap signals for graceful shutdown
+trap cleanup SIGTERM SIGINT
 
-# Wait for services
-echo "✅ Services started successfully!"
-echo "🌐 Application available at: http://localhost:80"
-echo "📚 API Documentation: http://localhost:80/docs"
-echo "❤️  Health Check: http://localhost:80/health"
-
-# Keep the container running
-wait
+# Wait for processes
+wait $NGINX_PID $BACKEND_PID

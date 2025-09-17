@@ -34,10 +34,13 @@ app.add_middleware(
         "http://127.0.0.1:3002",
         "http://127.0.0.1:3003",
         "http://127.0.0.1:3004",
+        "http://localhost:5173",  # Vite default port
+        "http://127.0.0.1:5173",  # Vite default port
     ],
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
+    expose_headers=["*"],
 )
 
 # Initialize services
@@ -70,6 +73,11 @@ async def root():
         "available_providers": llm_service.get_available_providers(),
         "documentation": "/docs"
     }
+
+@app.options("/api/v1/{path:path}")
+async def handle_options():
+    """Handle CORS preflight requests"""
+    return {"message": "OK"}
 
 @app.get("/health")
 async def health_check():

@@ -65,7 +65,7 @@ const LearningPath = () => {
         background: background.trim() || 'No specific background provided',
         preferred_learning_style: learningStyle,
         duration_weeks: duration,
-        provider: 'ollama'
+        provider: 'gemini'
       });
 
       setLearningPath(response.data);

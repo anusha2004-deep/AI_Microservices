@@ -39,12 +39,14 @@ const Summarization = () => {
     setSummary('');
 
     try {
+      console.log('Sending summarization request...');
       const response = await summarizationAPI.summarizeText({
         text: text.trim(),
         max_length: Math.min(500, Math.max(50, Math.floor(text.trim().split(/\s+/).length * 0.3))),
-        provider: 'ollama'
+        provider: 'gemini'
       });
 
+      console.log('Received response:', response);
       const data = response.data;
       setSummary(data.summary);
       
@@ -62,10 +64,16 @@ const Summarization = () => {
       });
       
     } catch (err) {
+      console.error('Summarization error:', err);
       if (err.response) {
-        setError(err.response.data.detail || 'Failed to generate summary');
+        setError(`API Error: ${err.response.data.detail || err.response.statusText || 'Failed to generate summary'}`);
+        console.error('Response data:', err.response.data);
+        console.error('Response status:', err.response.status);
+      } else if (err.request) {
+        setError('Network Error: Failed to connect to the API. Please make sure the backend is running on http://localhost:8000');
+        console.error('Request data:', err.request);
       } else {
-        setError('Failed to connect to the API. Please make sure the backend is running.');
+        setError(`Request Error: ${err.message || 'Failed to connect to the API. Please make sure the backend is running.'}`);
       }
     } finally {
       setIsLoading(false);

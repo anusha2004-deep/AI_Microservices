@@ -171,7 +171,7 @@ async def delete_document(doc_id: str):
 async def ask_questions_batch(
     questions: List[str], 
     document_ids: Optional[List[str]] = None,
-    provider: str = "ollama"
+    provider: str = "gemini"
 ):
     """
     Ask multiple questions in batch
